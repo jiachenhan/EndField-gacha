@@ -1,0 +1,99 @@
+# 明日方舟终末地 - 卡池配置文件
+
+# 角色池配置
+character_pool:
+  probabilities:
+    star_6: 0.008  # 6星基础概率 0.8%
+    star_5: 0.08   # 5星基础概率 8%
+    star_4: 0.912  # 4星基础概率 91.2%
+
+  # 小保底参数
+  pity:
+    start: 65       # 第66抽开始增长（pulls_since_6star=65 对应第66抽）
+    increment: 0.05 # 每抽增加5%（数学上第85抽达到100%）
+
+  # 大保底
+  guarantee_up: 120  # 120抽必出当期UP
+
+  # 10抽必5星保底（注：6星也满足此保底）
+  guarantee_5star_every: 10  # 每10抽必出5星或以上
+
+  # UP概率分配
+  up_rate: 0.5  # 当期UP占50%
+
+  # 奖励阈值
+  rewards:
+    pull_30: 30   # 30抽加急奖励（赠送10抽）
+    pull_60: 60   # 60抽情报书（下期10抽）
+    pull_240: 240 # 240抽信物（直接获得UP）
+
+# 武器池配置
+weapon_pool:
+  probabilities:
+    star_6: 0.04  # 6星基础概率 4%
+    star_5: 0.15  # 5星基础概率 15%
+    star_4: 0.81  # 4星基础概率 81%
+
+  # UP概率
+  up_rate: 0.25  # UP武器占25%
+
+  # 保底机制
+  guarantee_6star: 4  # 4次10连必出6星
+  guarantee_up: 8     # 8次10连必出UP
+
+  # 赠礼系统
+  gift:
+    first: 10   # 第10次10连赠送常驻6星武器
+    repeat: 8   # 之后每8次10连必出UP武器（非额外赠送，而是保底机制）
+
+# 卡池配置
+pools:
+  # 当期池
+  current:
+    id: "pool_a"
+    current_up: "char_a"        # 当期限定角色A
+    previous_ups: ["char_b", "char_c"]  # 上期B、上上期C
+    permanent: ["perm_1", "perm_2", "perm_3", "perm_4", "perm_5"]  # 5个常驻
+
+# 角色配置
+characters:
+  # 限定角色（每个潜能等级的想要分数，必须递减）
+  # 格式：[0潜分数, 1潜分数, 2潜分数, 3潜分数, 4潜分数, 5潜分数]
+  limited:
+    char_a:  # 当期UP
+      desires: [10, 9, 8, 7, 6, 5]  # 0潜最想要(10分)，满潜也要(5分)
+
+    char_b:  # 上期UP
+      desires: [7, 3, 0, 0, 0, 0]   # 只想要0潜和1潜
+
+    char_c:  # 上上期UP
+      desires: [5, 0, 0, 0, 0, 0]   # 只想要0潜
+
+  # 常驻角色（统一分数，默认只要1个）
+  permanent:
+    default_desire: 1  # 所有常驻角色统一1分
+    characters: ["perm_1", "perm_2", "perm_3", "perm_4", "perm_5"]
+
+# 武器配置
+weapons:
+  # UP武器（每个潜能等级的想要分数）
+  # 格式：[0潜分数, 1潜分数, 2潜分数, 3潜分数, 4潜分数]（武器最高4潜）
+  up:
+    weapon_up:
+      desires: [9, 8, 7, 6, 5]  # 0潜很想要(9分)，满潜也要(5分)
+
+  # 常驻武器（统一分数）
+  permanent:
+    default_desire: 5  # 所有常驻武器分数
+    weapons: ["weapon_perm_1", "weapon_perm_2", "weapon_perm_3"]
+
+# 预算设置
+budget:
+  total_pulls: 300          # 总抽数预算
+  reserved_for_weapon: 100  # 为武器池保留的抽数
+
+# 模拟参数
+simulation:
+  monte_carlo_iterations: 10000  # 默认蒙特卡洛模拟次数
+  parallel_workers: 8            # 并行工作进程数
+  random_seed: 42                # 随机种子（可重现性）
